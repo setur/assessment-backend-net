@@ -1,0 +1,68 @@
+version: '3.9'
+
+services:
+  contact-service:
+    build:
+      context: ./src/ContactService/ContactService.API
+      dockerfile: Dockerfile
+    ports:
+      - "5001:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__PostgreSql=Host=contact-db;Database=ContactDb;Username=postgres;Password=pass123
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      - contact-db
+      - rabbitmq
+
+  report-service:
+    build:
+      context: ./src/ReportService/ReportService.API
+      dockerfile: Dockerfile
+    ports:
+      - "5002:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__PostgreSql=Host=report-db;Database=ReportDb;Username=postgres;Password=pass123
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      - report-db
+      - rabbitmq
+
+  contact-db:
+    image: postgres:14
+    container_name: contact-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass123
+      POSTGRES_DB: ContactDb
+    ports:
+      - "5433:5432"
+    volumes:
+      - contact_data:/var/lib/postgresql/data
+
+  report-db:
+    image: postgres:14
+    container_name: report-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass123
+      POSTGRES_DB: ReportDb
+    ports:
+      - "5434:5432"
+    volumes:
+      - report_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"  # AMQP
+      - "15672:15672" # UI
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+volumes:
+  contact_data:
+  report_data:
