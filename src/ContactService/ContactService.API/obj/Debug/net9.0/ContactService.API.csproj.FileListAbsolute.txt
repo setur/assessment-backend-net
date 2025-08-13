@@ -6,6 +6,9 @@
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/ContactService.API.runtimeconfig.json
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/ContactService.API.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/ContactService.API.pdb
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/AutoMapper.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/MediatR.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/MediatR.Contracts.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.AspNetCore.OpenApi.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.EntityFrameworkCore.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.EntityFrameworkCore.Abstractions.dll
@@ -19,6 +22,10 @@
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.Extensions.Logging.Abstractions.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.Extensions.Options.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.Extensions.Primitives.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.IdentityModel.Abstractions.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.IdentityModel.Logging.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.IdentityModel.Tokens.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Microsoft.OpenApi.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Npgsql.dll
 /Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.API/bin/Debug/net9.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll
