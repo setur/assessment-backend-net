@@ -8,7 +8,7 @@ namespace ContactService.Domain.Entities
         public Guid Id { get; set; }
         public Guid PersonId { get; set; }
         public InfoType InfoType { get; set; }
-        public string? InfoContent { get; set; }
-        public virtual Person? Person { get; set; }
+        public string InfoContent { get; set; } = string.Empty;
+        public virtual Person Person { get; set; } = null!;
     }
 }

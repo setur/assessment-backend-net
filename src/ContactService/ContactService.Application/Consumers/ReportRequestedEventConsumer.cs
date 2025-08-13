@@ -23,6 +23,7 @@ namespace ContactService.Application.Consumers
         public async Task Consume(ConsumeContext<ReportRequestedEvent> context)
         {
             var persons = await _personRepository.GetAllAsync();
+
             var reportDetails = persons
                 .SelectMany(p => p.ContactInfos)
                 .Where(c => c.InfoType == InfoType.Location && !string.IsNullOrEmpty(c.InfoContent))
@@ -32,7 +33,7 @@ namespace ContactService.Application.Consumers
                     Location = g.Key,
                     PersonCount = g.Select(c => c.PersonId).Distinct().Count(),
                     PhoneNumberCount = persons
-                        .Where(p => g.Select(c => c.PersonId).Contains(p.Id))
+                        .Where(p => g.Select(ci => ci.PersonId).Contains(p.Id))
                         .SelectMany(p => p.ContactInfos)
                         .Count(ci => ci.InfoType == InfoType.PhoneNumber)
                 }).ToList();
