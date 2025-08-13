@@ -1,14 +1,13 @@
-version: '3.9'
-
 services:
   contact-service:
     build:
-      context: ./src/ContactService/ContactService.API
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: src/ContactService/ContactService.API/Dockerfile
     ports:
       - "5001:80"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
       - ConnectionStrings__PostgreSql=Host=contact-db;Database=ContactDb;Username=postgres;Password=pass123
       - RabbitMQ__Host=rabbitmq
     depends_on:
@@ -17,12 +16,13 @@ services:
 
   report-service:
     build:
-      context: ./src/ReportService/ReportService.API
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: src/ReportService/ReportService.API/Dockerfile
     ports:
       - "5002:80"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
       - ConnectionStrings__PostgreSql=Host=report-db;Database=ReportDb;Username=postgres;Password=pass123
       - RabbitMQ__Host=rabbitmq
     depends_on:

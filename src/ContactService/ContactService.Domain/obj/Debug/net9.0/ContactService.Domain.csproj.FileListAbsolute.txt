@@ -1,0 +1,12 @@
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/bin/Debug/net9.0/ContactService.Domain.deps.json
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/bin/Debug/net9.0/ContactService.Domain.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/bin/Debug/net9.0/ContactService.Domain.pdb
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/ContactService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/ContactService.Domain.AssemblyInfoInputs.cache
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/ContactService.Domain.AssemblyInfo.cs
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/ContactService.Domain.csproj.CoreCompileInputs.cache
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/ContactService.Domain.sourcelink.json
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/ContactService.Domain.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/refint/ContactService.Domain.dll
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/ContactService.Domain.pdb
+/Users/okan/Projects/setur/assessment-backend-net/src/ContactService/ContactService.Domain/obj/Debug/net9.0/ref/ContactService.Domain.dll
