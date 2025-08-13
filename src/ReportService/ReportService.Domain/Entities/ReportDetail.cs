@@ -9,9 +9,9 @@ namespace ReportService.Domain.Entities
     {
         public Guid Id { get; set; }
         public Guid ReportId { get; set; }
-        public string Location { get; set; }
+        public string Location { get; set; } = string.Empty;
         public int PersonCount { get; set; }
         public int PhoneNumberCount { get; set; }
-        public virtual Report Report { get; set; }
+        public Report? Report { get; set; }
     }
 }

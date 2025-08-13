@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ContactService.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+babdcf2ebdaf4e3f6cb321559d2ef77f53db00a3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2792495e7aae2cf9556fdc01d4a72091a4589be4")]
 [assembly: System.Reflection.AssemblyProductAttribute("ContactService.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ContactService.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

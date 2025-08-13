@@ -1,20 +1,20 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using ReportService.Domain.Entities;
 
 namespace ReportService.Infrastructure
 {
-    public ReportServiceDbContext(DbContextOptions<ReportServiceDbContext> options) : base(options)
+    public class ReportServiceDbContext : DbContext
     {
-    }
-    
-    public DbSet<Report> Reports { get; set; }
-    public DbSet<ReportDetail> ReportDetails { get; set; }
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
-        base.OnModelCreating(modelBuilder);
-    }
+        public ReportServiceDbContext(DbContextOptions<ReportServiceDbContext> options)
+            : base(options)
+        {
+        }
 
+        public DbSet<Report> Reports { get; set; }
+        public DbSet<ReportDetail> ReportDetails { get; set; }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+        }
+    }
 }
