@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ContactService.Infrastructure.Migrations
 {
     [DbContext(typeof(ContactServiceDbContext))]
-    [Migration("20250814040725_InitialContactCreate")]
+    [Migration("20250814043942_InitialContactCreate")]
     partial class InitialContactCreate
     {
         /// <inheritdoc />
