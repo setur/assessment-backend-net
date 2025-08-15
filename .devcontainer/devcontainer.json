@@ -1,0 +1,16 @@
+{
+    "name": "Dotnet 9 Dev Container",
+    "image": "mcr.microsoft.com/dotnet/sdk:9.0",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "dotnetAcquisitionExtension.existingDotnetPath": ["/usr/share/dotnet"]
+            },
+            "extensions": [
+                "ms-dotnettools.csharp",
+                "ms-dotnettools.vscode-dotnet-runtime"
+            ]
+        }
+    },
+    "postCreateCommand": "dotnet --version"
+}

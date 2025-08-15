@@ -63,3 +63,5 @@ BenchmarkDotNet.Artifacts/
 
 # Docker
 docker-compose.override.yml
+
+.fake

@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ContactService.Domain\ContactService.Domain.csproj" />
+    <ProjectReference Include="..\ContactService.Application\ContactService.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,15 +1,12 @@
 using ContactService.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
-public interface IGenericRepository<T> where T : class
-    {
-        Task<T> GetByIdAsync(Guid id);
-        Task<IReadOnlyList<T>> GetAllAsync();
-        Task<T> AddAsync(T entity);
-        Task UpdateAsync(T entity);
-        Task DeleteAsync(T entity);
-    }
-
+namespace ContactService.Application.Interfaces
+{
     public interface IPersonRepository : IGenericRepository<Person>
     {
-        Task<Person> GetPersonWithDetailsAsync(Guid id);
+        Task<Person?> GetPersonWithDetailsAsync(Guid id);
     }
+}

@@ -1,4 +1,5 @@
 using AutoMapper;
+using ContactService.Application.DTOs;
 using ContactService.Application.Interfaces;
 using ContactService.Domain.Entities;
 using MediatR;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ContactService.Application.Features.Commands
 {
-    public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, Guid>
+    public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, ServiceResponse<Guid>>
     {
         private readonly IPersonRepository _personRepository;
         private readonly IMapper _mapper;
@@ -19,11 +20,11 @@ namespace ContactService.Application.Features.Commands
             _mapper = mapper;
         }
 
-        public async Task<Guid> Handle(CreatePersonCommand request, CancellationToken cancellationToken)
+        public async Task<ServiceResponse<Guid>> Handle(CreatePersonCommand request, CancellationToken cancellationToken)
         {
             var person = _mapper.Map<Person>(request);
             var newPerson = await _personRepository.AddAsync(person);
-            return newPerson.Id;
+            return ServiceResponse<Guid>.Success(newPerson.Id, 201);
         }
     }
 }
