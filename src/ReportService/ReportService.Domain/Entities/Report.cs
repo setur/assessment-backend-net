@@ -1,5 +1,5 @@
 using System;
-using ReportService.Domain.Enum;
+using ReportService.Domain.Enums;
 
 namespace ReportService.Domain.Entities
 {
