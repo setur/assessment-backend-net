@@ -8,7 +8,6 @@ namespace ReportService.Domain.Entities
         public Guid Id { get; set; }
         public DateTime RequestDate { get; set; }
         public ReportStatus Status { get; set; }
-
-        public ICollection<ReportDetail> Details { get; set; } = new List<ReportDetail>();
+        public ICollection<ReportDetail> ReportDetails { get; set; } = new List<ReportDetail>();
     }
 }

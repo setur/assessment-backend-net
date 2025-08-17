@@ -3,6 +3,8 @@ using MassTransit;
 using ReportService.Application.Events;
 using ReportService.Application.Interfaces;
 using ReportService.Domain.Entities;
+using ReportService.Domain.Enum;
+
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
