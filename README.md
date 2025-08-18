@@ -1,89 +1,59 @@
 # Backend (.NET) Assessment
 
-## Merhaba 
+Bu proje, .NET üzerinde geliştirilmiş, mikroservis mimarisine sahip basit bir telefon rehberi uygulamasıdır. Proje, `ContactService` ve `ReportService` olmak üzere iki ana servisten oluşur ve bu servisler birbirleriyle asenkron olarak RabbitMQ üzerinden haberleşir.
 
-Bu değerlendirme işe başvuru sürecindeki adaylar için hazırlanmış olup, katılacak kimselerin yaklaşım ve yetkinliklerini değerlendirmede bizlere yardımcı olmak için tasarlanmıştır.
+## Mimari ve Teknolojiler
 
-Değerlendirme dahilinde; belirtilen süre içerisinde aşağıda kapsamı ve detayları belirlenmiş projeyi tamamlamanızı beklemekteyiz. Dikkat edebileceğiniz bir diğer husus ise, bizlerin doğru bir değerlendirme yapmamıza yardımcı olacak şekilde iletebileceğiniz en iyi çalışmayı bizlere teslim ediyor olmanız.
+- **Mimari:** Mikroservis, Clean Architecture, CQRS
+- **Teknolojiler:**
+  - .NET 9
+  - Docker & Docker Compose
+  - PostgreSQL (Veritabanı)
+  - RabbitMQ (Mesajlaşma Kuyruğu)
+  - Entity Framework Core (ORM)
+  - MediatR (CQRS Implementasyonu)
+  - AutoMapper (Nesne Eşleme)
+  - MassTransit (RabbitMQ Abstraction)
+  - xUnit & Moq (Unit Testing)
 
+### Servisler
 
-### Senaryo
+1.  **ContactService (Port: 5001):**
+    - Kişi ve iletişim bilgilerinin (telefon, email, konum) yönetiminden sorumludur.
+    - Temel CRUD operasyonlarını içerir.
+    - Rapor taleplerini dinler, istatistikleri hesaplar ve sonuçları RabbitMQ üzerinden geri gönderir.
 
-Birbirleri ile haberleşen minimum iki microservice'in olduğu bir yapı tasarlayarak, basit bir telefon rehberi uygulaması oluşturulması sağlanacaktır.
+2.  **ReportService (Port: 5002):**
+    - Konum bazlı istatistik raporu taleplerini oluşturur.
+    - Rapor taleplerini RabbitMQ üzerinden `ContactService`'e iletir.
+    - Tamamlanan raporları ve detaylarını veritabanında saklar.
 
-Beklenen işlevler:
-- Rehberde kişi oluşturma
-- Rehberde kişi kaldırma
-- Rehberdeki kişiye iletişim bilgisi ekleme
-- Rehberdeki kişiden iletişim bilgisi kaldırma
-- Rehberdeki kişilerin listelenmesi
-- Rehberdeki bir kişiyle ilgili iletişim bilgilerinin de yer aldığı detay bilgilerin getirilmesi
-- Rehberdeki kişilerin bulundukları konuma göre istatistiklerini çıkartan bir rapor talebi
-- Sistemin oluşturduğu raporların listelenmesi
-- Sistemin oluşturduğu bir raporun detay bilgilerinin getirilmesi
+## Projeyi Çalıştırma
 
+Projeyi yerel makinenizde çalıştırmak için **Docker Desktop**'ın kurulu olması gerekmektedir.
 
-### Teknik Tasarım
+1.  Bu repository'yi klonlayın.
+2.  Projenin ana dizininde bir terminal açın.
+3.  Aşağıdaki komutu çalıştırın:
+    ```bash
+    docker-compose up --build
+    ```
+Bu komut, tüm servislerin imajlarını oluşturacak, veritabanlarını ve mesaj kuyruğunu ayağa kaldıracak ve tüm sistemi çalışır hale getirecektir.
 
-**Kişiler:**
-Sistemde teorik anlamda sınırsız sayıda kişi kaydı yapılabilecektir. Her kişiye bağlı iletişim bilgileri de yine sınırsız bir biçimde eklenebilmelidir.
+## API Kullanımı
 
-Karşılanması beklenen veri yapısındaki gerekli alanlar aşağıdaki gibidir:
+Sistem ayağa kalktıktan sonra, servislerin OpenAPI arayüzlerine aşağıdaki adreslerden ulaşabilirsiniz:
 
-- UUID
-- Ad
-- Soyad
-- Firma
-- İletişim Bilgisi
-  - Bilgi Tipi: Telefon Numarası, E-mail Adresi, Konum
-  - Bilgi İçeriği
+-   **ContactService API:** `http://localhost:5001/openapi`
+-   **ReportService API:** `http://localhost:5002/openapi`
+-   **RabbitMQ Yönetim Arayüzü:** `http://localhost:15672` (Kullanıcı: `guest`, Şifre: `guest`)
 
-**Rapor:**
-Rapor talepleri asenkron çalışacaktır. Kullanıcı bir rapor talep ettiğinde, sistem arkaplanda bu çalışmayı darboğaz yaratmadan sıralı bir biçimde ele alacak; rapor tamamlandığında ise kullanıcının "raporların listelendiği" endpoint üzerinden raporun durumunu "tamamlandı" olarak gözlemleyebilmesi gerekmektedir.
+### Örnek Akış: Rapor Oluşturma
 
-Rapor basitçe aşağıdaki bilgileri içerecektir:
-
-- Konum Bilgisi
-- O konumda yer alan rehbere kayıtlı kişi sayısı
-- O konumda yer alan rehbere kayıtlı telefon numarası sayısı
-
-Veri yapısı olarak da:
-
-- UUID
-- Raporun Talep Edildiği Tarih
-- Rapor Durumu (Hazırlanıyor, Tamamlandı)
-
-
-**NOT:** Değerlendirme ile ilgili beklentiler için *Teknik Beklentiler* bölümünü dikkatli okuyunuz.
-
-
-### Teknik Beklentiler
-
-- Kullanılacak Teknolojiler:
-  - .NET Core
-  - Git
-  - Postgres veya MongoDB
-  - Kafka v.b. Message Queue sistemi
-
-- Kısıtlamalar ve Gereksinimler:
-  - Projenin sık commitlerle Git üzerinde geliştirilmesi
-  - Git üzerinde master, development branchleri ve sürüm taglemelerinin kullanımı
-  - Minimum %60 unit testing code coverage
-  - Projenin veritabanını oluşturacak migration yapısının oluşturulmuş olması
-  - Projenin nasıl çalıştırılacağına dair README.md dokümantasyonu
-  - Servislerin HTTP üzerinden REST veya GraphQL protokolleri üzerinden iletişimi sağlanmalı
-  - Rapor kısmındaki asenkron yapının sağlanması için message queue gibi sistemler kullanılmalıdır
-
-
-### Çalışmanın Tamamlanması
-
-Çalışma tamamlandığında bu codebase'i kişisel git repository'sine aktarmanız, çalışma bitiminde de bu repository adresiyle paylaşmanız beklenecektir.
-
-
-## Sorularınız
-
-Değerlendirmelerle ilgili sorularınızı [github@setur.com.tr](mailto:github@setur.com.tr) adresine iletebilirsiniz.
-
+1.  **ContactService API** (`/openapi`) üzerinden birkaç kişi ve bu kişilere "Konum" tipinde iletişim bilgileri ekleyin.
+2.  **ReportService API** (`/openapi`) üzerinden `POST /api/reports` endpoint'ine bir istek atarak yeni bir rapor talebi oluşturun.
+3.  Bu talep RabbitMQ'ya gönderilecek ve `ContactService` tarafından işlenecektir.
+4.  Bir süre sonra **ReportService API**'sindeki `GET /api/reports/{id}` endpoint'i ile raporunuzun durumunu kontrol edebilirsiniz. Durum "Completed" olduğunda rapor detayları da görünecektir.
 
 ### Lisans
 
